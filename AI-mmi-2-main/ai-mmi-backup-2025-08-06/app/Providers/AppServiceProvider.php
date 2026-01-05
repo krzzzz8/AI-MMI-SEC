@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Providers;
+
+use Illuminate\Support\ServiceProvider;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\Request;
+
+class AppServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        //
+    }
+
+    public function boot(): void
+    {
+        
+        $appUrl = config('app.url'); 
+
+        if (!empty($appUrl)) {
+            URL::forceRootUrl(rtrim($appUrl, '/'));                 
+            $scheme = parse_url($appUrl, PHP_URL_SCHEME);          
+            if ($scheme) {
+                URL::forceScheme($scheme);                          
+            }
+        } else {
+            
+            URL::forceRootUrl(Request::getSchemeAndHttpHost());
+        }
+
+        
+    }
+}
